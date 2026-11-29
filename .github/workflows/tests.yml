@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: folke/flash.nvim
-          ref: 5f0f270fdc7c5b0c21d903ee85b9cb06f2ac636a
+          ref: main
           path: .deps/flash.nvim
           persist-credentials: false
       - uses: rhysd/action-setup-vim@v1
@@ -33,7 +33,7 @@ jobs:
           FLASH_ANY_SOURCE_ROOT: ${{ github.workspace }}
           NVIM_LOG_FILE: ${{ runner.temp }}/korean-nvim.log
         run: |
-          make -C "$FLASH_ANY_ROOT"
+          nvim --clean -l "$FLASH_ANY_ROOT/lua/flash-any/compiler.lua"
           nvim --clean -l scripts/generate.lua "$RUNNER_TEMP/korean.tsv"
           cmp lua/flash-any/tables/korean.tsv "$RUNNER_TEMP/korean.tsv"
           nvim --clean -l minimal.lua

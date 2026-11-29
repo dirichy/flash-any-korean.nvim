@@ -8,7 +8,7 @@ Korean Dubeolsik keyboard matching for [flash-any.nvim](https://github.com/diric
 
 [MP4](https://github.com/dirichy/flash-any-korean.nvim/releases/download/demos/table.mp4) · [Verification report](https://github.com/dirichy/flash-any-korean.nvim/releases/download/demos/table-verification.json)
 
-Requires Neovim 0.11+, make and a C compiler.
+Requires Neovim 0.11+, a C compiler.
 
 Install with lazy.nvim:
 
@@ -17,7 +17,7 @@ Install with lazy.nvim:
   "dirichy/flash-any.nvim",
   branch = "main",
   version = false,
-  build = "make",
+  build = "lua/flash-any/compiler.lua",
   dependencies = {
     "folke/flash.nvim",
     "dirichy/flash-any-korean.nvim",

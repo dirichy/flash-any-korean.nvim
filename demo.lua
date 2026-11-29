@@ -1,6 +1,6 @@
 local root = vim.fn.fnamemodify(debug.getinfo(1, "S").source:sub(2), ":p:h")
 vim.opt.runtimepath:append(root)
-local source = require("flash-any.sources.korean")()
+local source = require("flash-any.sources.korean").build()
 return {
 	file = "lua/flash-any/tables/" .. source.codetable .. ".tsv",
 	matcher = source.matcher,

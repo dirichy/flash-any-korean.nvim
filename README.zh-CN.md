@@ -8,7 +8,7 @@
 
 [MP4](https://github.com/dirichy/flash-any-korean.nvim/releases/download/demos/table.mp4) · [Verification report](https://github.com/dirichy/flash-any-korean.nvim/releases/download/demos/table-verification.json)
 
-需要 Neovim 0.11+、make 和 C 编译器。
+需要 Neovim 0.11+和 C 编译器。
 
 lazy.nvim 配置：
 
@@ -17,7 +17,7 @@ lazy.nvim 配置：
   "dirichy/flash-any.nvim",
   branch = "main",
   version = false,
-  build = "make",
+  build = "lua/flash-any/compiler.lua",
   dependencies = {
     "folke/flash.nvim",
     "dirichy/flash-any-korean.nvim",

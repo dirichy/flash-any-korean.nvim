@@ -10,14 +10,14 @@
 
 ## 설치
 
-Neovim 0.11 이상, make, C 컴파일러가 필요합니다. lazy.nvim 설정:
+Neovim 0.11 이상, C 컴파일러가 필요합니다. lazy.nvim 설정:
 
 ```lua
 {
   "dirichy/flash-any.nvim",
   branch = "main",
   version = false,
-  build = "make",
+  build = "lua/flash-any/compiler.lua",
   dependencies = { "folke/flash.nvim", "dirichy/flash-any-korean.nvim" },
   opts = { sources = { "korean" } },
   keys = {

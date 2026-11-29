@@ -34,7 +34,7 @@ Keep the generator, output and metadata together when reviewing a table change.
 
 ## Local installation and verification / 本地验证
 
-Set paths to existing checkouts. Neovim 0.11+, make and a C compiler are required.
+Set paths to existing checkouts. Neovim 0.11+ and a C compiler are required.
 `FLASH_NVIM_PATH` points to folke/flash.nvim, not the core or this source.
 路径指向已有 checkout；测试不加载个人配置。
 
@@ -42,7 +42,7 @@ Set paths to existing checkouts. Neovim 0.11+, make and a C compiler are require
 export FLASH_ANY_ROOT=/path/to/flash-any.nvim
 export FLASH_NVIM_PATH=/path/to/flash.nvim
 export FLASH_ANY_SOURCE_ROOT=/path/to/flash-any-korean.nvim
-make -C "$FLASH_ANY_ROOT"
+nvim --clean -l "$FLASH_ANY_ROOT/lua/flash-any/compiler.lua"
 nvim --clean -l "$FLASH_ANY_SOURCE_ROOT/minimal.lua"
 nvim --clean -l "$FLASH_ANY_SOURCE_ROOT/tests/korean.lua"
 nvim --clean -l "$FLASH_ANY_SOURCE_ROOT/tests/jump.lua"
@@ -127,3 +127,16 @@ input. Completion requires named installation/jumps, verified playback, accessib
 release assets and inline demos in every language README. Local tests alone do not
 establish publication.
 发布完成标准：新用户按名安装能跳、回放通过、附件可访问、各语言 README 可直接看 demo。
+
+## Source version / 版本
+
+The source module returns `{ version = 1, build = function(opts) ... end }`.
+After changing shipped tables, converters, groups or other build rules, bump its
+version in the same change. The core uses this version for cache invalidation;
+it does not scan internal package files. Keep data loading inside `build`.
+Restart Neovim after module updates. For manual data edits,
+`require("flash-any").rebuild()` forces a rebuild from setup's sources.
+
+source 模块返回包含 version 和 build 函数的表。修改内置码表、转换、groups 或其他
+构建规则时，同步递增版本号；核心据此更新缓存，不扫描包内文件。读取数据放在 build 内。
+更新模块后重启 Neovim；手动改数据可用 `require("flash-any").rebuild()` 强制重建。

@@ -8,6 +8,7 @@ vim.opt.shadafile = "NONE"
 vim.o.lines, vim.o.columns = 30, 100
 local plugin = require("flash-any")
 local binary = vim.fn.tempname() .. ".bin"
+require("flash-any.build").binary({ sources = { "korean" }, output = binary })
 plugin.setup({ sources = { "korean" }, binary = binary })
 local lines = { "| 한 글 한 |", "| 한글 with flash |" }
 vim.api.nvim_buf_set_lines(0, 0, -1, false, lines)
